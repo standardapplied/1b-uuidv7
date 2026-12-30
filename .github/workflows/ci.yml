@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Temurin JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+          cache: maven
+
+      - name: Build and run unit + anti-cheat self-tests
+        run: mvn -B test
+
+      - name: Run Layer 0 bytecode audit + Layers 1-5 isolated verification on all entries
+        run: ./verify.sh
+
+      - name: Run pinned TLA+ formal verification across all formal/ configs
+        run: ./verify-formal.sh
+
+      - name: Verify Lean 4.16.0 full-width proofs (SHA-256 pinned release)
+        run: |
+          LEAN_TAR="/tmp/lean-4.16.0-linux.tar.zst"
+          LEAN_SHA256="cdd31f1064783fff163be53e285722102f16767e65e6fb7f7cb1c232514e0c3a"
+          curl -fsSL "https://github.com/leanprover/lean4/releases/download/v4.16.0/lean-4.16.0-linux.tar.zst" -o "$LEAN_TAR"
+          echo "${LEAN_SHA256}  ${LEAN_TAR}" | sha256sum -c -
+          mkdir -p /tmp/lean-4.16.0
+          tar --use-compress-program=unzstd -xf "$LEAN_TAR" -C /tmp/lean-4.16.0 --strip-components=1
+          LEAN_BIN="/tmp/lean-4.16.0/bin/lean" ./verify-lean.sh
+
+      - name: Smoke-test benchmark harness with in-bench validation
+        run: |
+          ./bench.sh baseline --quick
+          ./bench.sh sail_aes_combiner --quick

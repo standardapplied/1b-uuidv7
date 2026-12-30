@@ -1,0 +1,13 @@
+{
+  "name": "sail_aes_combiner",
+  "factoryClass": "com.standardapplied.uuidv7.entries.sail_aes_combiner.SailAesCombinerFactory",
+  "author": "Standard Applied Intelligence Labs",
+  "mode": "hybrid",
+  "agent": "antigravity",
+  "model": "gemini-pro",
+  "csprng": "Thread-local AES-256-CTR (Cipher, AES-NI) seeded from SecureRandom with 4 MiB periodic rekeying",
+  "counterBits": 24,
+  "randomBitsPerId": 50,
+  "formalProof": "formal/sail_aes_combiner/SailCombiner.tla",
+  "notes": "Fixed-slot publication-array flat combining over a padded 24-bit counter + per-thread AES-256-CTR + 5-store SWAR VarHandle ASCII formatting."
+}

@@ -1,0 +1,13 @@
+{
+  "name": "baseline",
+  "factoryClass": "com.standardapplied.uuidv7.entries.baseline.BaselineUuidV7Factory",
+  "author": "Standard Applied Intelligence Labs",
+  "mode": "human",
+  "agent": null,
+  "model": null,
+  "csprng": "JDK SecureRandom",
+  "counterBits": 24,
+  "randomBitsPerId": 50,
+  "formalProof": "formal/tla/UuidV7.tla",
+  "notes": "Clean, idiomatic RFC 9562 Method 1 reference implementation with a bounded TLA+ model."
+}

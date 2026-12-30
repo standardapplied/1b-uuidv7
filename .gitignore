@@ -1,0 +1,9 @@
+target/
+.tools/
+results/*.json
+*.log
+.DS_Store
+.idea/
+*.iml
+.vscode/
+states/
