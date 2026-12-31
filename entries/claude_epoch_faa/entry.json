@@ -1,0 +1,13 @@
+{
+  "name": "claude_epoch_faa",
+  "factoryClass": "com.standardapplied.uuidv7.entries.claude_epoch_faa.EpochFaaUuidV7Factory",
+  "author": "Brandon Brown (@brbrown25) & Claude",
+  "mode": "hybrid",
+  "agent": "claude-code",
+  "model": "claude-opus-5-6",
+  "csprng": "Thread-local AES-256-CTR (Cipher) seeded from SecureRandom, rekeyed from its own keystream every 1 MiB",
+  "counterBits": 42,
+  "randomBitsPerId": 32,
+  "formalProof": "formal/claude_epoch_faa/EpochFaa.tla",
+  "notes": "Lock-free: one fetch-and-add per ID on a per-millisecond epoch object, clock read on every call, cached 24-byte ASCII prefix + SWAR hex."
+}
