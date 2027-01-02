@@ -1,0 +1,13 @@
+{
+  "name": "madpillar_aes_xadd",
+  "factoryClass": "com.standardapplied.uuidv7.entries.madpillar_aes_xadd.MadpillarAesXaddFactory",
+  "author": "madpillar",
+  "mode": "hybrid",
+  "agent": "antigravity",
+  "model": "gemini-3-pro",
+  "csprng": "Thread-local AES-256-CTR (Cipher, hardware-accelerated when available) seeded from SecureRandom with 4 MiB periodic rekeying and best-effort wiping",
+  "counterBits": 42,
+  "randomBitsPerId": 32,
+  "formalProof": "formal/madpillar_aes_xadd/MadpillarXadd.tla",
+  "notes": "Single-atomic-operation (VarHandle.getAndAdd) same-millisecond fast path with serialized immutable-base Epoch transitions, separate read-mostly cachedTs line, 42-bit RFC 9562 counter, per-thread AES-256-CTR, and prefix-cached 5-store SWAR ASCII formatting."
+}
